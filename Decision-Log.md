@@ -39,6 +39,7 @@
 **Who**: @mxleann
 
 **Reasoning**: Since we are contributing to an Open Source project, the maintainers' time is our most valuable resource. A 1000-line PR is often ignored or only superficially reviewed. By using Stacked PRs, we demonstrate professionalism and respect for the reviewers. Furthermore, this approach forces us into a clean, modular architecture, as each layer must be self-contained and logical.
+(short description of workflow: https://www.stacking.dev)
 
 # Template:
 
@@ -52,3 +53,11 @@
 **Final Decision**: What did we choose in the end?<br>
 **Who**: Who made the decision?<br>
 **Reasoning**: Why did we decide on this?
+
+
+Offene Themen/Themen die noch dokumentiert werden müssen:
+* * Arbeit im Project (also so halb Scrum aber nicht wirklich)
+* * Rollenverteilung
+* * PR Workflow & Handling von feature branches (wer muss wann reviewen, Benennung von branches)
+* * Template für Feature Issues (User Story, ...)
+
