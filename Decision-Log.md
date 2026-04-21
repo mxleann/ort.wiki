@@ -58,6 +58,6 @@
 Offene Themen/Themen die noch dokumentiert werden müssen:
 * Arbeit im Project (also so halb Scrum aber nicht wirklich)
 * Rollenverteilung
-* PR Workflow & Handling von feature branches (wer muss wann reviewen, Benennung von branches)
+* PR Workflow & Handling von feature branches (wer muss wann reviewen, Benennung von branches, branch protection rules)
 * Template für Feature Issues (User Story, ...)
 
