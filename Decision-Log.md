@@ -31,8 +31,8 @@
 
 | Option | Pros | Cons |
 | :--- | :--- | :--- |
-| **Option A: Giant Feature Branch** | • Simple Git handling (no complex rebase stacking required). <br> • Full context of the feature is available in a single location. | • Huge review effort for maintainers. <br> • High risk of fundamental structural criticism late in the process. <br> • Higher likelihood of bugs being overlooked due to "review fatigue." |
-| **Option B: Stacked Pull Requests** | • Small, digestible code increments for reviewers. <br> • Enables early feedback on core logic . <br> • Increases the probability of quick acceptance and faster merges. | • High Git complexity (managing the rebase chain when changes occur). <br> • Requires strict discipline in separating tasks. <br> • Increased administrative overhead for PR management. |
+| Single PR | • Simple Git handling (no complex rebase stacking required). <br> • Full context of the feature is available in a single location. | • Huge review effort for maintainers. <br> • High risk of fundamental structural criticism late in the process. <br> • Higher likelihood of bugs being overlooked due to "review fatigue." |
+| Stacked Pull Requests | • Small, digestible code increments for reviewers. <br> • Enables early feedback on core logic . <br> • Increases the probability of quick acceptance and faster merges. | • High Git complexity (managing the rebase chain when changes occur). <br> • Requires strict discipline in separating tasks. <br> • Increased administrative overhead for PR management. |
 
 **Final Decision**: Stacked Pull Requests
 
