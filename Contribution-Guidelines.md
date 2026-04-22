@@ -2,8 +2,9 @@
 
 ## Branch Naming Convention
 Branches must follow the pattern: `type/issue-id-description`
-- Types: `feat`, `fix`, `docs`, `refactor`, `chore`
-- Example: `feat/42-auth-controller`
+- Types: `feature`, `fix`, `docs`, `refactor`, `chore`, `release`
+- Example: `feature/42-auth-controller`
+- Release Branches: branches that aggregate all changes intended for a final Pull Request to the upstream (original) repository must use the prefix release/
 
 ## Pull Request Policy
 - **Small Slices:** We prefer small, incremental PRs (Stacked PRs).
