@@ -41,6 +41,27 @@
 **Reasoning**: Since we are contributing to an Open Source project, the maintainers' time is our most valuable resource. A 1000-line PR is often ignored or only superficially reviewed. By using Stacked PRs, we demonstrate professionalism and respect for the reviewers. Furthermore, this approach forces us into a clean, modular architecture, as each layer must be self-contained and logical.
 (short description of workflow: https://www.stacking.dev)
 
+
+## Branch Governance Implementation
+
+**Description**: We had to choose the technical mechanism to enforce our branch policies (reviews, status checks, and push restrictions). Since we are using a "Stacked PR" workflow, we needed a solution that provides high security for the release branches while allowing the necessary flexibility (like force-pushing for rebasing) on feature branches.
+
+**Options**:
+
+| Option | Pros | Cons |
+| :--- | :--- | :--- |
+| **Classic Branch Protection Rules** | • Simple and well-known interface. <br> • Standardized across most GitHub projects. | • Rigid configuration; difficult to apply different rules to different branch patterns. <br> • Often blocks force-pushes globally, which breaks the rebase-heavy "Stacked PR" workflow. |
+| **Branch Rulesets** | • High granularity (can target `main` and `feat/*` differently). <br> • Specifically allows "Force Push" only for rebasing purposes. <br> • Supports bypasses for specific roles (e.g., Admins) more elegantly. | • Slightly more complex initial setup. <br> • Requires understanding of overlapping rule logic. |
+
+**Final Decision**: Branch Rulesets**
+
+**Who**:@lmusterer
+
+**Reasoning**: We chose Branch Rulesets because they are the only way to technically support our "Stacked PR" strategy. Unlike classic protection, Rulesets allow us to protect the `main` branch with a "No Force Push" policy while simultaneously allowing force-pushes on `feat/*` branches. This is essential for our rebasing workflow. Additionally, Rulesets provide better visibility into which rules apply to which branch, enhancing our "Project Operations" transparency.
+
+
+**Final Decision**: Option B (Modern Branch Rulesets)
+
 # Template
 
 ## Decision header
