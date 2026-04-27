@@ -12,16 +12,30 @@
 **Who**: @mxleann <br>
 **Reasoning**: GitHub Project might have more overhead when setting up, but will give good insights and overviews over project. Plus automations will hopefully prevent us from making useless manual mistakes.
 
-## Test Environment
-**Description**: Describe what decision had to be made <br>
+## Development Environment
+### IDE
+**Description**: Choose the IDE that the software will be developed inside <br>
 **Options**:<br>
 | Option | Pros | Cons|
 | :--- | :---: | :---: |
-| Option A| upsides of option | downsides of option |
+| VSCode| • very popular and well supported <br> • huge extension ecosystem <br> • highly customizable <br> • open source and free to use <br> • very familiar to some of us | • only partial Kotlin support (no debugging!) <br> |
+| IntelliJ IDEA| • full Kotlin and Gradle support <br> | • proprietary <br> • limited free version (sufficient though) <br> |
 
-**Final Decision**: What did we choose in the end?<br>
-**Who**: Who made the decision?<br>
-**Reasoning**: Why did we decide on this?
+**Final Decision**: IntelliJ IDEA<br>
+**Who**: @andrewille <br>
+**Reasoning**: IntelliJ offers full Kotlin support including a debugger which is essential for our development.
+
+### Running and debugging
+**Description**: Determine how to run/debug the software <br>
+**Options**:<br>
+| Option | Pros | Cons|
+| :--- | :---: | :---: |
+| Containerized (Docker/Podman)| • guarantees same environment for everybody <br> | • (much) more build time / overhead <br> • complicated to set up debugging <br> • our code would only be tested in Linux environment (but must run on any OS!)|
+| Direct run in Gradle| • used anyways in the project <br> • sets up JDK 21 automatically <br> • can be run and debugged directly within IntelliJ <br> | • not suited for production deployment|
+
+**Final Decision**: Gradle / No containerization<br>
+**Who**: @andrewille <br>
+**Reasoning**: For development it is the easiest to just use Gradle inside IntelliJ IDEA. A container would add too much complexity and overhead. Gradle sets up its own JDK 21 anyways so the environment will be pretty similar for all of us. We will not touch OS-specific functions and our code must run on any OS anyways.
 
 ## PR Structure & Branching Strategy
 
