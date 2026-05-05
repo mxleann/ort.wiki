@@ -40,6 +40,12 @@ The ORT tool should be extended to give insights on the code health. It should b
 | 4 | The summary of the superior module needs to be extended to include the sub modules output| plugins/commands/advisor/src/main/kotlin/AdviseCommand.kt |
 | 5 | The tools report needs to be extended to include the sub modules output | plugins/reporters (all of the templates need to be extended) |
 
+## Tools to use
+[Ecosyste.ms](https://resolve.ecosyste.ms/)
+[ScoreCard](https://github.com/ossf/criticality_score)
+[CrOSSD](https://health.crossd.tech/)
+
+
 ## Extension of advisor
 - Which tools should be used?
 - How can the outputs of different tools be generalised?
