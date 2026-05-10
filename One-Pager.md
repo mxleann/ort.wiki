@@ -1,6 +1,8 @@
 # Problem space
 ## General Change Request
-The ORT tool should be extended to give insights on the code health. It should be added as a sub module.
+Goal: The objective is to augment the ORT Advisor module with Code Health assessment capabilities. This extension enables the module to retrieve and process quality-related metrics alongside its current security and defect-scanning functions.
+
+Value: This extension provides a more holistic view of dependency quality by consolidating security and code health insights into a single, automated workflow. It enables more informed package selection and reduces maintenance risks by providing a unified "single source of truth" within the existing ORT reports.
 
 ## Requirements
 | ID | Requirement | Priority|
@@ -40,23 +42,67 @@ The ORT tool should be extended to give insights on the code health. It should b
 | 4 | The summary of the superior module needs to be extended to include the sub modules output| plugins/commands/advisor/src/main/kotlin/AdviseCommand.kt |
 | 5 | The tools report needs to be extended to include the sub modules output | plugins/reporters (all of the templates need to be extended) |
 
-## Extension of advisor
+## Implementation Steps
+### Extension of advisor
 - Which tools should be used?
 [Ecosyste.ms](https://resolve.ecosyste.ms/)
 [ScoreCard](https://github.com/ossf/criticality_score)
 [CrOSSD](https://health.crossd.tech/)
 - How can the outputs of different tools be generalised?
 
-## Extension of config
+### Extension of config
 - What should be configurable?
 - What should be the syntax of guidelines/rule?
 
-## Extension of command args
+### Extension of command args
 - How should the used APIs be called? By their name? By their use (e.g. safety)?
 
-## Extension of advisor output
+### Extension of advisor output
 - What should be included in the output?
 - How should be the syntax of the output?
 
-## Extension of Reports
+### Extension of Reports
 - Do we need to adjust the general file templates?
+
+```mermaid
+graph TD
+    %% 1. Input Section
+    subgraph Input ["1. Input & Configuration"]
+        Start([User starts ORT Advisor])
+        CLI[CLI: additional args for code health options]
+        Config[additional config options for code health]
+        
+        Start --> CLI
+        CLI --> Config
+    end
+
+    %% 2. Processing Section
+    subgraph Processing ["2. Advisor Module Processing"]
+        Config --> ProviderInit[Initialize Code Health Providers]
+        ProviderInit --> Fetch[Request External APIs]
+        
+        subgraph Transformation ["Data Mapping"]
+            Fetch --> RawData[Raw API Responses]
+            RawData --> Mapper[Generic Data Mapper]
+            Mapper --> GenericModel[Generic Code Health Model]
+        end
+    end
+
+    %% 3. Integration Section
+    subgraph Result ["3. Data Integration"]
+        GenericModel --> AdvResult[Update AdvisorResult Object]
+        AdvResult --> Merge[Merge with Security Results]
+    end
+
+    %% 4. Reporting Section
+    subgraph Output ["4. Final Reporting"]
+        Merge --> Reporter[ORT Reporter Module]
+        Reporter --> FinalReport{Final Report}
+        FinalReport --> Web[HTML Report with Health Metrics]
+        FinalReport --> JSON[JSON/YAML Data with Health Metrics]
+    end
+
+    %% Styling
+    style Transformation fill:#f9f9f9,stroke:#333,stroke-dasharray: 5 5
+    style GenericModel fill:#d1e7dd,stroke:#0f5132,stroke-width:2px
+```
